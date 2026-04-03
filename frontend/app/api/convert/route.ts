@@ -25,21 +25,13 @@ interface ConversionRequest {
 const MAX_FILES = 10;
 
 async function getBrowser() {
-  const isServerless = process.env.VERCEL === "1" || process.env.AWS_LAMBDA_FUNCTION_NAME;
-
-  if (isServerless) {
-    const executablePath = await chromium.executablePath();
-    return puppeteer.launch({
-      args: chromium.args,
-      executablePath,
-      headless: true,
-      defaultViewport: { width: 1280, height: 800 },
-    });
-  }
+  const executablePath = await chromium.executablePath();
 
   return puppeteer.launch({
-    args: ["--no-sandbox", "--disable-setuid-sandbox"],
+    args: chromium.args,
+    executablePath,
     headless: true,
+    defaultViewport: { width: 1280, height: 800 },
   });
 }
 
